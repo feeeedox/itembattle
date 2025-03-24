@@ -17,10 +17,6 @@ import ovh.fedox.itembattle.task.TimerTask;
 
 public class ItemBattle extends SimplePlugin {
 
-	/*
-	 * TODO: Use JumpBoostSetting to set the jump boost of the player
-	 */
-
 	/**
 	 * This method is called when the plugin invokes via reload or start. {@link SimplePlugin#onReloadablesStart()}
 	 */

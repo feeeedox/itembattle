@@ -24,6 +24,7 @@ import org.mineacademy.fo.annotation.AutoRegister;
 import org.mineacademy.fo.debug.Debugger;
 import ovh.fedox.itembattle.config.GameSettings;
 import ovh.fedox.itembattle.config.settings.impl.JokerSetting;
+import ovh.fedox.itembattle.config.settings.impl.JumpBoostSetting;
 import ovh.fedox.itembattle.config.settings.impl.PVPSetting;
 import ovh.fedox.itembattle.config.settings.impl.SpeedSetting;
 import ovh.fedox.itembattle.model.Teams;
@@ -117,6 +118,13 @@ public final class PlayerListener implements Listener {
 		player.removePotionEffect(PotionEffectType.SPEED);
 		if (speedMultiplier != 0) {
 			player.addPotionEffect(PotionEffectType.SPEED.createEffect(Integer.MAX_VALUE, speedMultiplier));
+		}
+
+		int jumpMultiplier = (int) GameSettings.getInstance().getSetting(JumpBoostSetting.class).getValue();
+
+		player.removePotionEffect(PotionEffectType.JUMP_BOOST);
+		if (jumpMultiplier != 0) {
+			player.addPotionEffect(PotionEffectType.JUMP_BOOST.createEffect(Integer.MAX_VALUE, jumpMultiplier));
 		}
 	}
 
