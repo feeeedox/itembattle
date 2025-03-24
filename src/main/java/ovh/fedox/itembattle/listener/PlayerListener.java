@@ -17,6 +17,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.potion.PotionEffectType;
 import org.mineacademy.fo.Common;
 import org.mineacademy.fo.Messenger;
 import org.mineacademy.fo.annotation.AutoRegister;
@@ -111,12 +112,11 @@ public final class PlayerListener implements Listener {
 			player.setFoodLevel(20);
 		}
 
-		float speedMultiplier = (float) GameSettings.getInstance().getSetting(SpeedSetting.class).getValue();
+		int speedMultiplier = (int) GameSettings.getInstance().getSetting(SpeedSetting.class).getValue();
 
-		if (speedMultiplier == 0) {
-			player.setWalkSpeed(0.2f);
-		} else {
-			player.setWalkSpeed(0.2F * speedMultiplier);
+		player.removePotionEffect(PotionEffectType.SPEED);
+		if (speedMultiplier != 0) {
+			player.addPotionEffect(PotionEffectType.SPEED.createEffect(Integer.MAX_VALUE, speedMultiplier));
 		}
 	}
 

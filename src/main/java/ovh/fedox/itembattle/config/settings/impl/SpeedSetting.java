@@ -4,6 +4,7 @@ package ovh.fedox.itembattle.config.settings.impl;
 import org.bukkit.conversations.ConversationContext;
 import org.bukkit.conversations.Prompt;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mineacademy.fo.Messenger;
@@ -46,16 +47,15 @@ public class SpeedSetting extends Setting {
 	public void onChange(JavaPlugin plugin, Object value) {
 		int speedMultiplier = (int) value;
 
-		float defaultWalkSpeed = 0.2F;
-
 		Remain.getOnlinePlayers().forEach(player -> {
 
 			if (speedMultiplier == 0) {
-				player.setWalkSpeed(defaultWalkSpeed);
+				player.removePotionEffect(PotionEffectType.SPEED);
 				return;
 			}
 
-			player.setWalkSpeed(defaultWalkSpeed * speedMultiplier);
+			player.removePotionEffect(PotionEffectType.SPEED);
+			player.addPotionEffect(PotionEffectType.SPEED.createEffect(Integer.MAX_VALUE, speedMultiplier));
 			Messenger.info(player, "Wir werden jetzt schneller, yehaw!");
 		});
 	}
