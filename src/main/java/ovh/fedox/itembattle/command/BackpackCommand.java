@@ -4,6 +4,8 @@ package ovh.fedox.itembattle.command;
 import org.bukkit.entity.Player;
 import org.mineacademy.fo.annotation.AutoRegister;
 import org.mineacademy.fo.command.SimpleCommand;
+import ovh.fedox.itembattle.config.GameSettings;
+import ovh.fedox.itembattle.config.settings.impl.BackpackSetting;
 import ovh.fedox.itembattle.model.TeamBackpack;
 import ovh.fedox.itembattle.model.Teams;
 import ovh.fedox.itembattle.util.SoundUtil;
@@ -41,6 +43,14 @@ public final class BackpackCommand extends SimpleCommand {
 
 		if (team == null) {
 			tellError("Du bist in keinem Team.");
+		}
+
+		boolean isBackpackEnabled = (boolean) GameSettings.getInstance().getSetting(BackpackSetting.class).getValue();
+
+		if (!isBackpackEnabled) {
+			tellError("Der Rucksack ist deaktiviert.");
+			SoundUtil.playSound(player, SoundUtil.SoundType.FAILURE);
+			return;
 		}
 
 		boolean opened = TeamBackpack.openBackpack(player);
