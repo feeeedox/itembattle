@@ -24,6 +24,7 @@ import org.mineacademy.fo.debug.Debugger;
 import ovh.fedox.itembattle.config.GameSettings;
 import ovh.fedox.itembattle.config.settings.impl.JokerSetting;
 import ovh.fedox.itembattle.config.settings.impl.PVPSetting;
+import ovh.fedox.itembattle.config.settings.impl.SpeedSetting;
 import ovh.fedox.itembattle.model.Teams;
 import ovh.fedox.itembattle.task.AnimationTask;
 import ovh.fedox.itembattle.task.TimerTask;
@@ -108,6 +109,14 @@ public final class PlayerListener implements Listener {
 
 			player.setHealth(20);
 			player.setFoodLevel(20);
+		}
+
+		float speedMultiplier = (float) GameSettings.getInstance().getSetting(SpeedSetting.class).getValue();
+
+		if (speedMultiplier == 0) {
+			player.setWalkSpeed(0.2f);
+		} else {
+			player.setWalkSpeed(0.2F * speedMultiplier);
 		}
 	}
 

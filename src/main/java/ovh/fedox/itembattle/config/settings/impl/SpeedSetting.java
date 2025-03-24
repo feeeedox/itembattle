@@ -3,12 +3,14 @@ package ovh.fedox.itembattle.config.settings.impl;
 
 import org.bukkit.conversations.ConversationContext;
 import org.bukkit.conversations.Prompt;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.mineacademy.fo.Messenger;
 import org.mineacademy.fo.conversation.SimplePrompt;
 import org.mineacademy.fo.remain.CompMaterial;
 import org.mineacademy.fo.remain.CompSound;
+import org.mineacademy.fo.remain.Remain;
 import ovh.fedox.itembattle.config.GameSettings;
 import ovh.fedox.itembattle.config.settings.Setting;
 import ovh.fedox.itembattle.config.settings.SettingType;
@@ -32,6 +34,30 @@ public class SpeedSetting extends Setting {
 		if (getValue() == null) {
 			setValue(getDefaultValue());
 		}
+	}
+
+	/**
+	 * Called when the setting is changed.
+	 *
+	 * @param plugin The JavaPlugin instance that owns this setting
+	 * @param value  The new value of the setting
+	 */
+	@Override
+	public void onChange(JavaPlugin plugin, Object value) {
+		int speedMultiplier = (int) value;
+
+		float defaultWalkSpeed = 0.2F;
+
+		Remain.getOnlinePlayers().forEach(player -> {
+
+			if (speedMultiplier == 0) {
+				player.setWalkSpeed(defaultWalkSpeed);
+				return;
+			}
+
+			player.setWalkSpeed(defaultWalkSpeed * speedMultiplier);
+			Messenger.info(player, "Wir werden jetzt schneller, yehaw!");
+		});
 	}
 
 	/**
