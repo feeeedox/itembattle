@@ -10,6 +10,7 @@ import org.mineacademy.fo.menu.model.ItemCreator;
 import org.mineacademy.fo.remain.CompMaterial;
 import org.mineacademy.fo.remain.Remain;
 import ovh.fedox.itembattle.config.GameSettings;
+import ovh.fedox.itembattle.config.settings.impl.GetItemFromJokerSetting;
 import ovh.fedox.itembattle.config.settings.impl.JokerSetting;
 import ovh.fedox.itembattle.model.Teams;
 import ovh.fedox.itembattle.task.TimerTask;
@@ -92,7 +93,17 @@ public class JokerUtil {
 			Messenger.info(member, "Der Spieler " + player.getName() + " hat einen Joker verwendet.");
 		});
 
+		boolean isGetItemFromJokerEnabled = (boolean) GameSettings.getInstance().getSetting(GetItemFromJokerSetting.class).getValue();
+
+		if (isGetItemFromJokerEnabled) {
+			ItemStack item = new ItemStack(playersTeam.getItemToCollect());
+			if (player.getInventory().firstEmpty() == -1) {
+				player.getWorld().dropItem(player.getLocation(), item);
+			}
+		}
+
 		playersTeam.generateNewItem();
+
 	}
 
 	/**

@@ -18,7 +18,6 @@ import ovh.fedox.itembattle.task.TimerTask;
 public class ItemBattle extends SimplePlugin {
 
 	/*
-	 * TODO: Use GetItemFromJokerSetting to get the item from the joker
 	 * TODO: Use SpeedSetting to set the speed of the player
 	 * TODO: Use JumpBoostSetting to set the jump boost of the player
 	 */
